@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday Deal Finder</title>
+<meta name="description" content="30 real Black Friday deals, each price checked by hand on Nov 27, 2026 at the store or source named. Search and filter by category, store, discount and verdict.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#fbbf24" stroke-width="3.5"/>
+        <line x1="30" y1="30" x2="40" y2="40" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <text x="20" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">$</text>
+      </svg>
+      <div>
+        <h1>DealHound</h1>
+        <p class="tagline">Black Friday deals, checked by hand.</p>
+      </div>
+    </div>
+    <p class="header-note">30 real deals &middot; prices checked Nov 27, 2026 &middot; every price read at the store or a deals source that names it</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Deal summary"></section>
+
+  <section class="toolbar" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search deals, stores, brands&hellip;" autocomplete="off" aria-label="Search deals">
+    <div class="chips" id="category-chips" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store" aria-label="Filter by store"></select>
+      </label>
+      <label>Min. discount
+        <select id="min-discount" aria-label="Filter by minimum discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="verdict" aria-label="Filter by verdict">
+          <option value="all">All verdicts</option>
+          <option value="new-low">New low</option>
+          <option value="strong">Strong deal</option>
+          <option value="good">Good deal</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort" aria-label="Sort deals">
+          <option value="discount">Biggest discount</option>
+          <option value="saved">Most dollars saved</option>
+          <option value="price">Lowest price</option>
+          <option value="verdict">Best verdict first</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar-foot">
+      <p id="result-count" aria-live="polite"></p>
+      <button id="clear-filters" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>No deals match &mdash; try clearing a filter.</p>
+</main>
+
+<footer class="wrap">
+  <p><strong>How this works:</strong> every deal above was checked on Nov 27, 2026, at the store or source named on its card. &ldquo;New low&rdquo; means the lowest price we have seen for that item; &ldquo;Strong deal&rdquo; means a big genuine cut off the usual price; &ldquo;Good deal&rdquo; means a real saving, smaller than our best cuts. Prices change fast during Black Friday &mdash; verify the price at the store before you buy.</p>
+  <p>DealHound is an independent finder and is not affiliated with any store named here.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
